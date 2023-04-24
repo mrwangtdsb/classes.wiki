@@ -1,38 +1,28 @@
-![download](https://user-images.githubusercontent.com/11397117/233999906-b5cd65a2-9f06-4820-9d18-75e432114e19.jpg)
-````#include <PULSE.h>
+![](https://static1.makeuseofimages.com/wordpress/wp-content/uploads/2017/01/Arduino_Traffic_Light.png?q=50&fit=crop&w=1500&dpr=1.5)
 
-
-PULSE pulse;
-
-
-
-const int sensorPin = A2;
-const int threshold = 500;
-
-void setup() {
-pulse.PulseBegin();
-Serial.begin(9600);
-
+`void loop(){
+    changeLights();
+    delay(15000);
 }
 
-void loop() {
-  int sensorValue = pulse.readLineSensor(A1);
-     Serial.println(sensorValue);
-  if (sensorValue < threshold) {
-    // turn left
-    pulse.setMotorPower(1,-30);
-    pulse.setMotorPower(2,-30);
-  } else if (sensorValue > threshold) {
-    // turn right
-    pulse.setMotorPower(1,30);
-    pulse.setMotorPower(2,30);
-  } else {
-    // move forward
-    pulse.setMotorPower(1,30);
-    pulse.setMotorPower(2,-30);
- 
-  }
-}
+void changeLights(){
+    // green off, yellow on for 3 seconds
+    digitalWrite(green, LOW);
+    digitalWrite(yellow, HIGH);
+    delay(3000);
 
-sdfadf
-``````
+    // turn off yellow, then turn red on for 5 seconds
+    digitalWrite(yellow, LOW);
+    digitalWrite(red, HIGH);
+    delay(5000);
+
+    // red and yellow on for 2 seconds (red is already on though)
+    digitalWrite(yellow, HIGH);
+    delay(2000);
+
+    // turn off red and yellow, then turn on green
+    digitalWrite(yellow, LOW);
+    digitalWrite(red, LOW);
+    digitalWrite(green, HIGH);
+    delay(3000);
+}`
